@@ -3,131 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stock de pisos San Pío</title>
-<meta name="description" content="Consulta de stock de pisos, cerámicas y porcelanatos de un corralón. Cada muestra de la exhibición tiene un QR que abre su modelo y dice si hay stock y cuántos metros cuadrados quedan, si está en liquidación o si hay que consultar. Tiene una lista con buscador.">
+<title>Pisos y cerámicas · San Pío</title>
+<meta name="description" content="Stock y precio de los pisos, cerámicas y porcelanatos de la exhibición de Corralón San Pío. Escaneá el QR de la muestra para ver si hay, cuántos m² quedan y cuánto cuesta.">
+<meta name="theme-color" content="#722420">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161212);--ink:light-dark(#1e1a18,#f3eeea);--mute:light-dark(#6f6863,#b3aaa4);--brand:#722420;--line:light-dark(#e6e0dc,#3a3231);--soft:light-dark(#f6f2ef,#221c1b);--ok:light-dark(#1f5c3a,#7fd3a1);--liq:light-dark(#c2410c,#ff9a5c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#faf6f2;--card:#fff;--ink:#1f1a17;--mute:#6f6761;--line:#e9e1d9;--brand:#722420;--brand2:#5a1b18;--ok:#1d6b43;--okbg:#e7f3ec;--liq:#c2410c;--liqbg:#fdeee4;--con:#5f5852;--conbg:#efebe7}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-button,input,select{font:inherit;font-size:16px}
+button,input{font:inherit;font-size:16px}
 a{color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{background:var(--brand);color:#fff;padding:14px 16px}
-header .in{max-width:760px;margin:auto;display:flex;align-items:center;gap:14px;justify-content:space-between}
-header img{height:44px;background:#fff;border-radius:6px;padding:4px 8px;display:block}
-header nav{display:flex;gap:6px}
-header nav a{color:#fff;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
-header nav a:hover,header nav a:focus-visible{background:rgba(255,255,255,.15);outline:none}
-main{max-width:760px;margin:auto;padding:20px 16px 48px}
+header{background:var(--brand);color:#fff}
+header .in{max-width:760px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{height:42px;background:#fff;border-radius:8px;padding:4px 8px;display:block}
+header a.todos{color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+header a.todos:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{max-width:760px;margin:auto;padding:0 16px 40px}
+.aviso{margin:16px 0;padding:14px 16px;border-radius:12px;background:var(--conbg)}
 </style>
-<header><div class="in"><a href="#todos" aria-label="Inicio"><img alt="CSP San Pío" src="data:image/jpeg;base64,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"></a><nav><a href="#todos">Todos los modelos</a></nav></div></header>
+<header><div class="in"><a href="#todos" aria-label="Ver todos los modelos"><img alt="CSP San Pío" src="data:image/jpeg;base64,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"></a><a class="todos" href="#todos">Todos los modelos</a></div></header>
 <main>
 
 <style>
-#modelo h1{font-size:clamp(26px,6vw,40px);line-height:1.08;margin:6px 0 4px;font-weight:800}
-.cod{color:var(--mute);font-size:14px}
-.estado{margin:22px 0 14px;border-radius:16px;padding:26px 22px;background:var(--soft);border-left:10px solid var(--mute)}
-.estado.hay{border-color:var(--ok)}.estado.liq{border-color:var(--liq)}.estado.con{border-color:var(--mute)}
-.estado .t{font-size:clamp(24px,6vw,34px);font-weight:800;line-height:1.1}
-.estado.hay .t{color:var(--ok)}.estado.liq .t{color:var(--liq)}
-.estado .n{font-size:clamp(52px,15vw,88px);font-weight:800;line-height:1;margin:10px 0 4px}
-.estado .s{color:var(--mute)}
-.nota{color:var(--mute);font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer}
-.btn:focus-visible{outline:3px solid var(--liq);outline-offset:2px}
+#modelo .hero{background:var(--brand);color:#fff;margin:0 -16px;padding:18px 16px 64px;display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:16px;align-items:center}
+#modelo .marca{font-size:14px;opacity:.85;font-weight:500;letter-spacing:.01em}
+#modelo h1{font-size:clamp(28px,7vw,42px);line-height:1.05;margin:4px 0 10px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16)}
+#modelo svg.vista{width:132px;height:132px;border-radius:14px;display:block;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.tarjeta{background:var(--card);border-radius:18px;box-shadow:0 8px 28px rgba(60,20,10,.10);padding:20px;margin-top:-44px;position:relative}
+.estado .et{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px}
+.estado .et::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.hay .et{color:var(--ok);background:var(--okbg)}.liq .et{color:var(--liq);background:var(--liqbg)}.con .et{color:var(--con);background:var(--conbg)}
+.estado .num{font-size:clamp(56px,17vw,88px);font-weight:800;line-height:1;margin:14px 0 4px;letter-spacing:-.02em}
+.estado .sub{color:var(--mute)}
+.precio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.precio .p{font-size:clamp(24px,6.5vw,32px);font-weight:800;line-height:1.1}
+.precio .l{color:var(--mute);font-size:14px}
 </style>
 <section id="modelo" hidden>
-  <div class="cod" id="mCod"></div>
-  <h1 id="mNom"></h1>
-  <div class="estado" id="mEst"><div class="t" id="mT"></div><div class="n" id="mN"></div><div class="s" id="mS"></div></div>
-  <p class="nota" id="mAct"></p>
-  <p><a class="btn" href="#todos">Ver todos los modelos</a></p>
+  <div class="hero">
+    <div><div class="marca" id="mMarca"></div><h1 id="mNom"></h1><div class="chips" id="mChips"></div></div>
+    <svg class="vista" id="mVista" viewBox="0 0 132 132" aria-hidden="true"></svg>
+  </div>
+  <div class="tarjeta">
+    <div class="estado" id="mEst"><span class="et" id="mT"></span><div class="num" id="mN"></div><div class="sub" id="mS"></div></div>
+    <div class="precio" id="mPrecio"></div>
+  </div>
 </section>
 
 <style>
-#todos h1,#admin h1{font-size:clamp(26px,5vw,36px);line-height:1.08;margin:0 0 6px;font-weight:800}
-.ctl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:16px 0 10px}
-.ctl label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-.ctl input,.adm input,.adm select{min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-input:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:1px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
-.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.lista a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;align-items:center;min-height:56px}
-.lista a:hover,.lista a:focus-visible{background:var(--soft);outline:none}
+.calc{background:var(--card);border-radius:18px;padding:20px;margin-top:14px;border:1px solid var(--line)}
+.calc h2{font-size:20px;margin:0 0 10px;font-weight:800}
+.calc label{display:flex;align-items:center;gap:10px;font-weight:600}
+.calc input{width:120px;min-height:48px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-weight:700;font-size:20px}
+.calc input:focus-visible{outline:none;border-color:var(--brand)}
+.calc .res{margin-top:14px;font-size:17px;line-height:1.45}
+.calc .res b{font-size:22px}
+.calc .ojo{color:var(--liq);font-weight:600}
+.pie{color:var(--mute);font-size:14px;margin:18px 2px 8px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;margin-top:8px}
+.btn:focus-visible{outline:3px solid var(--liq);outline-offset:2px}
+</style>
+<section id="calcSec" hidden>
+  <div class="calc" id="calc">
+    <h2>¿Cuántos m² necesitás?</h2>
+    <label><input id="cm2" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"> m²</label>
+    <div class="res" id="cRes">Poné los metros y te digo cuántas cajas son y cuánto sale.</div>
+  </div>
+  <p class="pie" id="mPie"></p>
+  <a class="btn" href="#todos">Ver todos los modelos</a>
+</section>
+
+<style>
+#todos .tit{padding:22px 2px 6px}
+#todos h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0 0 6px;font-weight:800}
+.ctl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:14px 0 10px}
+.ctl label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:500}
+.ctl input{min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.ctl input:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.filtros button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:600}
+.filtros button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.cuenta{color:var(--mute);font-size:14px;margin:0 2px 8px}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lista a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;min-height:64px}
+.lista a:hover,.lista a:focus-visible{border-color:var(--brand);outline:none}
+.lista svg{width:44px;height:44px;border-radius:9px;display:block}
 .lista .nm{font-weight:600;line-height:1.25}
-.lista .q{text-align:right;font-weight:800;white-space:nowrap}
-.tag{font-size:13px;font-weight:600}.tag.hay{color:var(--ok)}.tag.liq{color:var(--liq)}.tag.con{color:var(--mute)}
-.cuenta{color:var(--mute);font-size:14px;margin:0 0 8px}
+.lista .de{font-size:13px;color:var(--mute)}
+.lista .q{text-align:right;white-space:nowrap}
+.lista .q b{display:block;font-size:17px}
+.tag{font-size:13px;font-weight:700}.tag.hay{color:var(--ok)}.tag.liq{color:var(--liq)}.tag.con{color:var(--con)}
 </style>
 <section id="todos" hidden>
-  <h1>Stock de pisos, cerámicas y porcelanatos</h1>
-  <p class="nota" id="tAct"></p>
+  <div class="tit"><h1>Pisos, cerámicas y porcelanatos</h1><p class="pie" id="tAct" style="margin:0"></p></div>
   <div class="ctl">
-    <label>Buscar modelo<input id="q" type="search" placeholder="Ej: cotto gris, 60x60, alberdi" autocomplete="off"></label>
-    <label>Necesito (m²)<input id="nec" type="number" min="0" inputmode="decimal" placeholder="Ej: 40"></label>
+    <label>Buscar<input id="q" type="search" placeholder="cotto, 60x60, alberdi…" autocomplete="off"></label>
+    <label>Necesito (m²)<input id="nec" type="number" min="0" inputmode="decimal" placeholder="40"></label>
   </div>
-  <div class="chips" id="chips">
-    <button data-f="" aria-pressed="true">Todos</button><button data-f="hay" aria-pressed="false">Hay stock</button><button data-f="liq" aria-pressed="false">En liquidación</button><button data-f="con" aria-pressed="false">Consultar</button>
-  </div>
+  <div class="filtros" id="filtros"><button data-f="" aria-pressed="true">Todos</button><button data-f="hay" aria-pressed="false">Hay stock</button><button data-f="liq" aria-pressed="false">En liquidación</button><button data-f="con" aria-pressed="false">Consultar</button></div>
   <p class="cuenta" id="cuenta"></p>
   <ul class="lista" id="lista"></ul>
 </section>
-
-
 </main>
+
 <script>
 {
+const API='https://cuentas-pagar-p1wk.onrender.com/api/publico/stock-pisos';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nf=n=>Math.floor(n).toLocaleString('es-AR');
-const df=n=>n.toLocaleString('es-AR',{maximumFractionDigits:2});
-let D=null,cfg={umbral:20,forzar:{}},filtro='';
+const ent=n=>Math.floor(n).toLocaleString('es-AR');
+const dec=n=>n.toLocaleString('es-AR',{maximumFractionDigits:2});
+const pesos=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+let D=null,aj={umbral:20,forzar:{}},filtro='';
 
 const limpio=n=>n.replace(/\s+(CAJA\s*)?X\s*(\d+([.,]\d+)?\s*(M2|MTS?|MT2|M)\b|\d+[.,]\d+(?=\s|$|\))|MT2\b)/gi,'').replace(/\(\d+[.,]\d+\s*M?\)/gi,'').replace(/\s+CAJA(\s*M2?)?$/i,'').replace(/\s{2,}/g,' ').trim();
-const unidad=m=>/GUARDA/i.test(m.n)?'unidades':'cajas';
-
+const MARCAS=[['CERAMICA LOURDES','Lourdes'],['CERAMICA ALBERDI','Alberdi'],['PORC ALBERDI','Alberdi'],['CERAMICA CAÑUELAS','Cañuelas'],['CAÑUELAS','Cañuelas'],['CERAMICA C NEGRO','Cerro Negro'],['PORC C NEGRO','Cerro Negro'],['PORCEL S. PIETRO','San Pietro'],['PORCEL S.PIETRO','San Pietro'],['PORCEL TENDENZA','Tendenza'],['PORCELANATO TENDENZA','Tendenza'],['PORCEL VITE','Vite'],['PORCEL ILVA','Ilva'],['PORC SL','SL'],['MAJA','Maja'],['CERAR','Cerar'],['CERAMICA LUME','Lume'],['CERAMICA SALTEÑA','Salteña'],['CERAMICA ANGELGRES','Angelgres']];
+function partes(n){
+  const l=limpio(n);let marca='',resto=l;
+  for(const [pre,nom] of MARCAS){if(l.toUpperCase().startsWith(pre)){marca=nom;resto=l.slice(pre.length).trim();break}}
+  const tipo=/^PORC/i.test(l)?'Porcelanato':/^(CERAMICA|CERAR|MAJA CERAMICA)/i.test(l)?'Cerámica':/GUARDA/i.test(l)?'Guarda':'';
+  const med=resto.match(/(\d+(?:[.,]\d+)?)\s*X\s*(\d+(?:[.,]\d+)?)/i);
+  let w=null,h=null,nombre=resto;
+  if(med){w=parseFloat(med[1].replace(',','.'));h=parseFloat(med[2].replace(',','.'));nombre=resto.replace(med[0],'').replace(/\s{2,}/g,' ').trim()}
+  const calidad=/\b2DA\b/i.test(nombre)?'Segunda':'';
+  nombre=nombre.replace(/\b(1RA|1ERA|1ER|1R|2DA|CAJA)\b/gi,'').replace(/\s{2,}/g,' ').trim();
+  const tit=nombre.toLowerCase().replace(/(^|\s|\/|\.)(\p{L})/gu,(x,a,b)=>a+b.toUpperCase());
+  return{marca,tipo,w,h,tit:tit||l,calidad};
+}
+function vista(w,h,tam){
+  // Dibuja cómo queda colocado: cuadrados en grilla, tablones trabados.
+  if(!w||!h){w=30;h=30}
+  const lado=Math.max(w,h),ancho=w>=h?w:h,alto=w>=h?h:w;
+  const esc2=tam/(Math.max(lado,60)*2.2);
+  const tw=ancho*esc2,th=alto*esc2,tabla=ancho/alto>=2.5;
+  const tonos=['#efe5da','#e9ddd0','#f3ebe2','#e4d6c7'];
+  let r='<rect width="'+tam+'" height="'+tam+'" fill="#d9cbbd"/>';let i=0;
+  for(let y=0,f=0;y<tam;y+=th,f++){const off=tabla?(f%2?-tw/2:0):0;for(let x=off;x<tam;x+=tw){r+='<rect x="'+(x+0.8).toFixed(1)+'" y="'+(y+0.8).toFixed(1)+'" width="'+(tw-1.6).toFixed(1)+'" height="'+(th-1.6).toFixed(1)+'" rx="1" fill="'+tonos[(i++*7+f)%4]+'"/>'}}
+  return r;
+}
 function calc(m){
-  const lib=m.s==null?null:m.s-(m.p||0);
-  const f=(cfg.forzar||{})[m.c];
-  const m2=lib!=null&&m.m?lib*m.m:null;
-  let e;
+  const lib=m.libres;const f=(aj.forzar||{})[m.c];
+  const m2=lib!=null&&m.m?lib*m.m:null;let e;
   if(lib==null||lib<1)e='con';
   else if(f==='si')e='liq';
   else if(f==='no')e='hay';
-  else if(m2!=null&&m2<(+cfg.umbral||0))e='liq';
+  else if(m2!=null&&m2<(+aj.umbral||0))e='liq';
   else e='hay';
   return{e,lib,m2};
 }
-const txt={hay:'Hay stock',liq:'En liquidación',con:'Consultar'};
-const cant=(m,r)=>r.e==='con'?'':(r.m2!=null?nf(r.m2)+' m²':nf(r.lib)+' '+unidad(m));
+const TXT={hay:'Hay stock',liq:'En liquidación',con:'Consultar'};
+const unidad=m=>/GUARDA/i.test(m.n)?'unidades':'cajas';
+const fechaStock=()=>D&&D.stockAl?new Date(D.stockAl).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).replace(',',''):'';
 
+let actual=null;
 function verModelo(c){
   const m=D.modelos.find(x=>x.c===c);
   if(!m){location.hash='todos';return}
-  const r=calc(m);
-  $('mCod').textContent='Código '+m.c;
-  $('mNom').textContent=limpio(m.n);
-  $('mEst').className='estado '+r.e;
-  $('mT').textContent=txt[r.e];
-  $('mN').textContent=r.e==='con'?'':(r.m2!=null?nf(r.m2)+' m²':nf(r.lib)+' '+unidad(m));
+  actual=m;const p=partes(m.n),r=calc(m);
+  $('mMarca').textContent=[p.tipo,p.marca].filter(Boolean).join(' · ');
+  $('mNom').textContent=p.tit;
+  $('mChips').innerHTML=[p.w&&p.h?dec(p.w)+' × '+dec(p.h)+' cm':'',m.m?dec(m.m)+' m² por caja':'',p.calidad,'Cód. '+m.c].filter(Boolean).map(x=>'<span class="chip">'+esc(x)+'</span>').join('');
+  $('mVista').innerHTML=vista(p.w,p.h,132);
+  $('mEst').className='estado '+r.e;$('mT').textContent=TXT[r.e];
   $('mN').hidden=r.e==='con';
-  $('mS').textContent=r.e==='con'?'Preguntale a un vendedor por este modelo.':(r.m2!=null?(r.e==='liq'?'Quedan ':'')+nf(r.lib)+(Math.floor(r.lib)===1?' caja de ':' cajas de ')+df(m.m)+' m²':(r.e==='liq'?'Últimas unidades':''));
-  $('mAct').textContent='Stock al '+D.actualizado+' hs. Puede variar durante el día: confirmalo con tu vendedor.';
+  $('mN').textContent=r.e==='con'?'':(r.m2!=null?ent(r.m2)+' m²':ent(r.lib)+' '+unidad(m));
+  $('mS').textContent=r.e==='con'?'Preguntale a un vendedor por este modelo.':(r.m2!=null?(r.e==='liq'?'Últimas ':'')+ent(r.lib)+(Math.floor(r.lib)===1?' caja':' cajas')+' disponibles':(r.e==='liq'?'Últimas unidades':'disponibles'));
+  if(m.precio){
+    $('mPrecio').hidden=false;
+    $('mPrecio').innerHTML=m.m?'<div><div class="p">'+pesos(m.precio/m.m)+'</div><div class="l">el m²</div></div><div><div class="p">'+pesos(m.precio)+'</div><div class="l">la caja de '+esc(dec(m.m))+' m²</div></div>':'<div><div class="p">'+pesos(m.precio)+'</div><div class="l">'+(/GUARDA/i.test(m.n)?'cada una':'la caja')+'</div></div>';
+  }else $('mPrecio').hidden=true;
+  $('calc').hidden=!m.m||!m.precio;
+  $('cm2').value='';cuenta();
+  $('mPie').textContent='Precio final con IVA. Stock al '+fechaStock()+' hs: puede variar durante el día, confirmalo con tu vendedor.';
+}
+function cuenta(){
+  const m=actual;if(!m||!m.m)return;const need=parseFloat(String($('cm2').value).replace(',','.'));
+  if(!(need>0)){$('cRes').textContent='Poné los metros y te digo cuántas cajas son y cuánto sale.';return}
+  const cajas=Math.ceil(need/m.m-1e-9),total=cajas*m.precio,r=calc(m);
+  let t='Son <b>'+cajas+(cajas===1?' caja':' cajas')+'</b> ('+esc(dec(cajas*m.m))+' m²): <b>'+pesos(total)+'</b>';
+  if(r.e==='con')t+='<br><span class="ojo">Consultá con tu vendedor si hay.</span>';
+  else if(r.lib!=null&&cajas>r.lib)t+='<br><span class="ojo">No alcanza: hay '+ent(r.lib*m.m)+' m². Consultá con tu vendedor.</span>';
+  $('cRes').innerHTML=t;
 }
 
 function verLista(){
-  const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const nec=parseFloat($('nec').value)||0;
-  const rows=[];
+  const q=$('q').value.trim().toLowerCase().replace(/×/g,'x').split(/\s+/).filter(Boolean);
+  const nec=parseFloat($('nec').value)||0,rows=[];
   for(const m of D.modelos){
     const nl=m.n.toLowerCase();
     if(q.length&&!q.every(w=>nl.includes(w)||m.c.includes(w)))continue;
@@ -136,29 +205,34 @@ function verLista(){
     if(nec&&(r.e==='con'||r.m2==null||r.m2<nec))continue;
     rows.push([m,r]);
   }
-  $('cuenta').textContent=rows.length+(rows.length===1?' modelo':' modelos')+(nec?' con '+nf(nec)+' m² o más':'');
-  $('lista').innerHTML=rows.map(([m,r])=>`<li><a href="#m-${esc(m.c)}"><span><span class="nm">${esc(limpio(m.n))}</span><br><span class="tag ${r.e}">${txt[r.e]}</span></span><span class="q">${esc(cant(m,r))}</span></a></li>`).join('');
+  $('cuenta').textContent=rows.length+(rows.length===1?' modelo':' modelos')+(nec?' con '+ent(nec)+' m² o más':'');
+  $('lista').innerHTML=rows.map(([m,r])=>{const p=partes(m.n);const pm=m.precio?(m.m?pesos(m.precio/m.m)+' /m²':pesos(m.precio)):'';
+    return '<li><a href="#m-'+esc(m.c)+'"><svg viewBox="0 0 44 44" aria-hidden="true">'+vista(p.w,p.h,44)+'</svg><span><span class="nm">'+esc(p.tit)+'</span><br><span class="de">'+esc([p.marca,p.w&&p.h?dec(p.w)+'×'+dec(p.h):''].filter(Boolean).join(' · '))+'</span> <span class="tag '+r.e+'">'+TXT[r.e]+'</span></span><span class="q"><b>'+(r.e==='con'?'':esc(r.m2!=null?ent(r.m2)+' m²':ent(r.lib)+' u.'))+'</b><span class="de">'+esc(pm)+'</span></span></a></li>'}).join('');
 }
 
 function ruta(){
-  if(!D)return;
-  const h=location.hash.slice(1);
-  for(const s of ['modelo','todos'])$(s).hidden=true;
-  if(h.startsWith('m-')){$('modelo').hidden=false;verModelo(h.slice(2))}
-  else{$('todos').hidden=false;verLista()}
+  if(!D)return;const h=location.hash.slice(1);
+  const enModelo=h.startsWith('m-');
+  $('modelo').hidden=!enModelo;$('calcSec').hidden=!enModelo;$('todos').hidden=enModelo;
+  if(enModelo)verModelo(h.slice(2));else verLista();
   window.scrollTo(0,0);
 }
-$('q').addEventListener('input',verLista);
-$('nec').addEventListener('input',verLista);
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.f;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);verLista()});
+function pintar(){$('tAct').textContent='Stock al '+fechaStock()+' hs · precios finales con IVA';ruta()}
+
+$('q').addEventListener('input',verLista);$('nec').addEventListener('input',verLista);$('cm2').addEventListener('input',cuenta);
+$('filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.f;for(const x of $('filtros').children)x.setAttribute('aria-pressed',x===b);verLista()});
 addEventListener('hashchange',ruta);
 
-fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
-  D=d;cfg=d.ajustes||cfg;
-  $('tAct').textContent='Stock al '+d.actualizado+' hs. Toque un modelo para ver el detalle.';
-  ruta();
-}).catch(()=>{document.querySelector('main').insertAdjacentHTML('afterbegin','<p class="aviso">No se pudo cargar el stock. Probá recargar la página.</p>')});
-
+const bust='?v='+Date.now();
+const local=Promise.all([fetch('data.json'+bust,{cache:'no-store'}).then(r=>r.json()),fetch('ajustes.json'+bust,{cache:'no-store'}).then(r=>r.json()).catch(()=>null)]);
+local.then(([d,a])=>{if(a)aj=a;if(!D){D=d;pintar()}}).catch(()=>{});
+// El stock de verdad viene del sistema del corralón; el archivo de acá es el respaldo si no contesta.
+const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),9000);
+fetch(API,{signal:ctrl.signal}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{
+  if(!d||!Array.isArray(d.modelos)||d.modelos.length<50)return;
+  local.catch(()=>null).then(()=>{const enEdicion=document.activeElement&&document.activeElement.tagName==='INPUT';D=d;if(!enEdicion)pintar();else{$('tAct').textContent='Stock al '+fechaStock()+' hs · precios finales con IVA'}});
+}).catch(()=>{});
+setTimeout(()=>{if(!D)document.querySelector('main').insertAdjacentHTML('afterbegin','<p class="aviso">No pude cargar el stock. Probá de nuevo en un rato.</p>')},12000);
 }
 </script>
 </body>
