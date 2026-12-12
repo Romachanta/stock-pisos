@@ -202,9 +202,11 @@ function verLista(){
     const nl=m.n.toLowerCase();
     if(q.length&&!q.every(w=>nl.includes(w)||m.c.includes(w)))continue;
     const r=calc(m);
-    // Lo que no tiene stock va aparte (Manuel, 12/12/2026: "lo que no tenga stock en apollo, damelo por separado.
-    // No lo pongas en el mismo listado"). Incluye lo que tiene stock pero ya está todo acopiado: tampoco se puede vender.
-    if(filtro==='con'?r.e!=='con':r.e==='con'){if(filtro!=='con'&&q.length)sinStock++;continue}
+    // Lo que Apollo tiene en cero o negativo va aparte (Manuel, 12/12/2026: "lo que no tenga stock en apollo, damelo
+    // por separado. No lo pongas en el mismo listado"). Lo acopiado NO: queda en la lista con «Consultar» ("lo que está
+    // acopiado no sabés si se puede vender. Que salte cartel de consultar! te dije solo los 0 o negativos").
+    const sin=m.sinStock===true||(m.sinStock==null&&(m.libres==null||m.libres<=0));
+    if(filtro==='con'?!sin:sin){if(filtro!=='con'&&q.length)sinStock++;continue}
     if(filtro==='liq'&&r.e!=='liq')continue;
     if(nec&&(r.e==='con'||r.m2==null||r.m2<nec))continue;
     rows.push([m,r]);
