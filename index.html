@@ -116,7 +116,7 @@ main{max-width:760px;margin:auto;padding:0 16px 40px}
     <label>Buscar<input id="q" type="search" placeholder="cotto, 60x60, alberdi…" autocomplete="off"></label>
     <label>Necesito (m²)<input id="nec" type="number" min="0" inputmode="decimal" placeholder="40"></label>
   </div>
-  <div class="filtros" id="filtros"><button data-f="" aria-pressed="true">Con stock</button><button data-f="liq" aria-pressed="false">En liquidación</button><button data-f="con" aria-pressed="false">Sin stock</button></div>
+  <div class="filtros" id="filtros"><button data-f="" aria-pressed="true">Con stock</button><button data-f="liq" aria-pressed="false">En liquidación</button><button data-f="con" aria-pressed="false">Sin stock o precio</button></div>
   <p class="cuenta" id="cuenta"></p>
   <p class="cuenta" id="otros" hidden></p>
   <ul class="lista" id="lista"></ul>
@@ -165,7 +165,8 @@ function vista(w,h,tam){
 function calc(m){
   const lib=m.libres;const f=(aj.forzar||{})[m.c];
   const m2=lib!=null&&m.m?lib*m.m:null;let e;
-  if(lib==null||lib<1)e='con';
+  // Sin precio en Apollo no se muestra cantidad: hay que preguntar (Manuel, 12/12/2026).
+  if(lib==null||lib<1||!m.precio)e='con';
   else if(f==='si')e='liq';
   else if(f==='no')e='hay';
   else if(m2!=null&&m2<(+aj.umbral||0))e='liq';
@@ -218,19 +219,21 @@ function verLista(){
     const nl=m.n.toLowerCase();
     if(q.length&&!q.every(w=>nl.includes(w)||m.c.includes(w)))continue;
     const r=calc(m);
-    // Lo que Apollo tiene en cero o negativo va aparte (Manuel, 12/12/2026: "lo que no tenga stock en apollo, damelo
-    // por separado. No lo pongas en el mismo listado"). Lo acopiado NO: queda en la lista con «Consultar» ("lo que está
-    // acopiado no sabés si se puede vender. Que salte cartel de consultar! te dije solo los 0 o negativos").
-    const sin=m.sinStock===true||(m.sinStock==null&&(m.libres==null||m.libres<=0));
+    // En la lista principal, solo lo que tiene stock en Apollo y precio. Manuel (12/12/2026): "Me importa el informe con
+    // lo que tenga stock y precio. Lo que no tenga stock en apollo o precio que lo traiga en otro". Lo acopiado NO va
+    // aparte: queda en la lista con «Consultar» ("lo que está acopiado no sabés si se puede vender. Que salte cartel de
+    // consultar! te dije solo los 0 o negativos").
+    const sinApollo=m.sinStock===true||(m.sinStock==null&&(m.libres==null||m.libres<=0));
+    const sin=sinApollo||!m.precio;
     if(filtro==='con'?!sin:sin){if(filtro!=='con'&&q.length)sinStock++;continue}
     if(filtro==='liq'&&r.e!=='liq')continue;
     if(nec&&(r.e==='con'||r.m2==null||r.m2<nec))continue;
-    rows.push([m,r]);
+    rows.push([m,r,sinApollo]);
   }
-  $('cuenta').textContent=rows.length+(rows.length===1?' modelo':' modelos')+(filtro==='con'?' sin stock: consultá con tu vendedor':' con stock')+(nec?', con '+ent(nec)+' m² o más':'');
-  $('otros').hidden=!sinStock;$('otros').textContent=sinStock?'Además hay '+sinStock+(sinStock===1?' modelo':' modelos')+' con ese nombre sin stock: tocá «Sin stock».':'';
-  $('lista').innerHTML=rows.map(([m,r])=>{const p=partes(m.n);const pm=m.precio?(m.m?pesos(m.precio/m.m)+' /m²':pesos(m.precio)):'';
-    return '<li><a href="#m-'+esc(m.c)+'"><span class="th"><svg viewBox="0 0 56 56" aria-hidden="true">'+vista(p.w,p.h,56)+'</svg>'+foto(m.c,'',true)+'</span><span><span class="nm">'+esc(p.tit)+'</span><br><span class="de">'+esc([p.marca,p.w&&p.h?dec(p.w)+'×'+dec(p.h):''].filter(Boolean).join(' · '))+'</span> <span class="tag '+r.e+'">'+TXT[r.e]+'</span></span><span class="q"><b>'+(r.e==='con'?'':esc(r.m2!=null?ent(r.m2)+' m²':ent(r.lib)+' u.'))+'</b><span class="de">'+esc(pm)+'</span></span></a></li>'}).join('');
+  $('cuenta').textContent=rows.length+(rows.length===1?' modelo':' modelos')+(filtro==='con'?' sin stock o sin precio: consultá con tu vendedor':' con stock y precio')+(nec?', con '+ent(nec)+' m² o más':'');
+  $('otros').hidden=!sinStock;$('otros').textContent=sinStock?'Además hay '+sinStock+(sinStock===1?' modelo':' modelos')+' con ese nombre sin stock o sin precio: tocá «Sin stock o precio».':'';
+  $('lista').innerHTML=rows.map(([m,r,sa])=>{const etq=filtro==='con'?(sa?'Sin stock':'Consultar precio'):TXT[r.e];const p=partes(m.n);const pm=m.precio?(m.m?pesos(m.precio/m.m)+' /m²':pesos(m.precio)):'';
+    return '<li><a href="#m-'+esc(m.c)+'"><span class="th"><svg viewBox="0 0 56 56" aria-hidden="true">'+vista(p.w,p.h,56)+'</svg>'+foto(m.c,'',true)+'</span><span><span class="nm">'+esc(p.tit)+'</span><br><span class="de">'+esc([p.marca,p.w&&p.h?dec(p.w)+'×'+dec(p.h):''].filter(Boolean).join(' · '))+'</span> <span class="tag '+r.e+'">'+etq+'</span></span><span class="q"><b>'+(r.e==='con'?'':esc(r.m2!=null?ent(r.m2)+' m²':ent(r.lib)+' u.'))+'</b><span class="de">'+esc(pm)+'</span></span></a></li>'}).join('');
 }
 
 function ruta(){
